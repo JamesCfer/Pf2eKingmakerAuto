@@ -1,0 +1,80 @@
+{{!-- Kingdom Turn Application Template --}}
+<div class="kingmaker-app km-turn-app">
+  <div class="km-section-header">
+    <i class="fas fa-calendar-alt"></i>
+    Kingdom Turn {{kingdom.turn}}
+  </div>
+
+  <div class="km-phase-list">
+    {{#each phases}}
+    <div class="km-phase-item {{#if this.active}}active{{/if}} {{#if this.completed}}completed{{/if}}">
+      <div class="phase-icon">
+        {{#if this.completed}}<i class="fas fa-check-circle" style="color: var(--km-success)"></i>
+        {{else if this.active}}<i class="fas fa-caret-right"></i>
+        {{else}}<i class="fas fa-circle" style="opacity:0.3"></i>{{/if}}
+      </div>
+      <div class="phase-label">{{this.label}}</div>
+    </div>
+    {{/each}}
+  </div>
+
+  {{!-- Current Phase Details --}}
+  {{#if currentPhase}}
+  <div style="padding: 12px; border: 1px solid var(--km-border); border-radius: 6px; margin-bottom: 12px; background: rgba(0,0,0,0.2);">
+    <h3 style="color: var(--km-gold); margin: 0 0 8px 0;">{{currentPhase.label}}</h3>
+
+    {{#if (eq currentPhase.id "upkeep")}}
+    <p style="font-size: 0.85em; color: var(--km-text-muted);">
+      Pay consumption costs and check kingdom stability. Unrest is reduced on a successful stability check.
+    </p>
+
+    {{else if (eq currentPhase.id "commerce")}}
+    <p style="font-size: 0.85em; color: var(--km-text-muted);">
+      Collect commodity production from settlements, receive Resource Points from trade, and manage treasury.
+    </p>
+
+    {{else if (eq currentPhase.id "leadership")}}
+    <p style="font-size: 0.85em; color: var(--km-text-muted);">
+      Each leader may take 1 Leadership Activity (Recruit Army, Build Structure, etc.).
+    </p>
+
+    {{else if (eq currentPhase.id "region")}}
+    <p style="font-size: 0.85em; color: var(--km-text-muted);">
+      Perform region activities such as Explore Hex, Claim Hex, Clear Hex, or Establish Farmland.
+    </p>
+
+    {{else if (eq currentPhase.id "civic")}}
+    <p style="font-size: 0.85em; color: var(--km-text-muted);">
+      Build and manage structures within your settlements.
+    </p>
+
+    {{else if (eq currentPhase.id "event")}}
+    <p style="font-size: 0.85em; color: var(--km-text-muted);">
+      Roll to see if a kingdom event occurs, then resolve it.
+    </p>
+    <button class="km-btn km-btn-secondary roll-event" style="margin-top: 6px;">
+      <i class="fas fa-dice-d20"></i> Roll for Event
+    </button>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  {{!-- Navigation Controls --}}
+  {{#if isGM}}
+  <div class="km-phase-controls">
+    <button class="km-btn km-btn-secondary phase-prev">
+      <i class="fas fa-chevron-left"></i> Previous
+    </button>
+
+    {{#if isLastPhase}}
+    <button class="km-btn km-btn-primary turn-complete">
+      <i class="fas fa-flag-checkered"></i> Complete Turn
+    </button>
+    {{else}}
+    <button class="km-btn km-btn-primary phase-next">
+      Next Phase <i class="fas fa-chevron-right"></i>
+    </button>
+    {{/if}}
+  </div>
+  {{/if}}
+</div>

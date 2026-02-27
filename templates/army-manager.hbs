@@ -1,0 +1,74 @@
+{{!-- Army Manager Template --}}
+<div class="kingmaker-app">
+  <div class="km-section-header">
+    <i class="fas fa-shield-alt"></i> Armies
+    {{#if isGM}}
+    <button class="km-btn km-btn-secondary army-create" style="margin-left: auto; font-size: 0.8em;">
+      <i class="fas fa-plus"></i> Recruit Army
+    </button>
+    {{/if}}
+  </div>
+
+  <div class="km-army-list">
+    {{#if armies.length}}
+    {{#each armies}}
+    <div class="km-army-card alignment-{{this.alignment}}">
+      <div>
+        <div class="km-army-name">{{this.name}}</div>
+        <div class="km-army-stats">
+          <span>Lvl: <strong>{{this.level}}</strong></span>
+          <span>Atk: <strong>+{{this.attack}}</strong></span>
+          <span>AC: <strong>{{this.ac}}</strong></span>
+          <span>Morale: <strong>{{#if (gt this.morale 0)}}+{{/if}}{{this.morale}}</strong></span>
+          <span>Scout: <strong>+{{this.scouting}}</strong></span>
+          <span>HP: <strong>{{this.hp}}/{{this.maxHp}}</strong></span>
+        </div>
+
+        {{!-- HP bar --}}
+        <div class="km-army-hp-bar">
+          <div class="km-army-hp-fill"
+               style="width: {{#if this.maxHp}}{{multiply (divide this.hp this.maxHp) 100}}%{{else}}0%{{/if}};
+                      {{#if (lte this.hp (divide this.maxHp 4))}}background: var(--km-danger);{{/if}}">
+          </div>
+        </div>
+
+        {{!-- Conditions --}}
+        {{#if this.conditions.length}}
+        <div class="km-army-conditions">
+          {{#each this.conditions}}
+          <span class="km-condition-badge">{{this}}</span>
+          {{/each}}
+        </div>
+        {{/if}}
+      </div>
+
+      {{!-- Actions --}}
+      {{#if ../isGM}}
+      <div class="km-army-actions">
+        <button class="army-attack" data-army-id="{{this.id}}">
+          <i class="fas fa-fist-raised"></i> Strike
+        </button>
+        <button class="army-morale" data-army-id="{{this.id}}">
+          <i class="fas fa-heart"></i> Morale
+        </button>
+        <button class="army-hp-adjust" data-army-id="{{this.id}}" data-delta="1">
+          <i class="fas fa-heartbeat"></i> Heal
+        </button>
+        <button class="army-hp-adjust danger" data-army-id="{{this.id}}" data-delta="-1">
+          <i class="fas fa-skull-crossbones"></i> Dmg
+        </button>
+        <button class="army-delete danger" data-army-id="{{this.id}}">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+      {{/if}}
+    </div>
+    {{/each}}
+    {{else}}
+    <div style="padding: 30px; text-align: center; color: var(--km-text-muted);">
+      <i class="fas fa-shield-alt" style="font-size: 2em; margin-bottom: 8px; display: block; opacity: 0.3;"></i>
+      No armies have been raised. Use the Leadership Phase to recruit armies.
+    </div>
+    {{/if}}
+  </div>
+</div>

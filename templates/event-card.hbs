@@ -1,0 +1,32 @@
+{{!-- Event Card Chat Template --}}
+<div class="km-event-card">
+  <div class="km-event-header">
+    <i class="fas fa-bolt"></i>
+    <h3>Kingdom Event: {{event.name}}</h3>
+  </div>
+  <div class="km-event-body">
+    <p>{{event.description}}</p>
+    <div class="km-event-skill">
+      Skill Check: <strong>{{event.skill}}</strong> vs DC <strong>{{event.dc}}</strong>
+    </div>
+
+    <div class="km-event-outcomes">
+      <div class="km-event-outcome critical-success">
+        <span class="outcome-label">Critical Success:</span>
+        {{event.outcomes.criticalSuccess.description}}
+      </div>
+      <div class="km-event-outcome success">
+        <span class="outcome-label">Success:</span>
+        {{event.outcomes.success.description}}
+      </div>
+      <div class="km-event-outcome failure">
+        <span class="outcome-label">Failure:</span>
+        {{event.outcomes.failure.description}}
+      </div>
+      <div class="km-event-outcome critical-failure">
+        <span class="outcome-label">Critical Failure:</span>
+        {{event.outcomes.criticalFailure.description}}
+      </div>
+    </div>
+  </div>
+</div>

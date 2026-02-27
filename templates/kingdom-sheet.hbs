@@ -1,0 +1,181 @@
+{{!-- Kingdom Sheet Template --}}
+<div class="kingmaker-app">
+  {{!-- Header --}}
+  <div class="km-kingdom-header">
+    {{#if isGM}}
+      <input class="km-kingdom-name" type="text" value="{{kingdom.name}}" placeholder="Kingdom Name">
+    {{else}}
+      <h2 class="km-kingdom-name">{{kingdom.name}}</h2>
+    {{/if}}
+    <div class="km-kingdom-stats">
+      <span><strong>Level {{kingdom.level}}</strong></span>
+      <span>Size: <strong>{{kingdom.size}}</strong></span>
+      <span>Turn: <strong>{{kingdom.turn}}</strong></span>
+      <span>RP: <strong>{{kingdom.resource_points}}</strong></span>
+    </div>
+  </div>
+
+  {{!-- Tabs --}}
+  <nav class="sheet-tabs tabs" data-tabs="primary">
+    <a class="item" data-tab="summary"><i class="fas fa-crown"></i> Summary</a>
+    <a class="item" data-tab="skills"><i class="fas fa-dice-d20"></i> Skills</a>
+    <a class="item" data-tab="settlements"><i class="fas fa-city"></i> Settlements</a>
+    <a class="item" data-tab="commodities"><i class="fas fa-boxes"></i> Commodities</a>
+    <a class="item" data-tab="leadership"><i class="fas fa-users"></i> Leadership</a>
+  </nav>
+
+  <div class="sheet-body">
+    {{!-- SUMMARY TAB --}}
+    <section class="tab" data-tab="summary">
+      {{!-- Abilities --}}
+      <div class="km-section-header"><i class="fas fa-fist-raised"></i> Kingdom Abilities</div>
+      <div class="km-abilities">
+        {{#each abilities}}
+        <div class="km-ability-block">
+          <div class="km-ability-label">{{this.label}}</div>
+          <div class="km-ability-score">{{this.score}}</div>
+          <div class="km-ability-mod">{{km-ability-mod this.score}}</div>
+          {{#if ../isGM}}
+          <div class="km-ability-controls">
+            <button class="ability-adjust" data-ability="{{this.id}}" data-delta="-1">−</button>
+            <button class="ability-adjust" data-ability="{{this.id}}" data-delta="1">+</button>
+          </div>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+
+      {{!-- Unrest --}}
+      <div class="km-section-header"><i class="fas fa-exclamation-triangle"></i> Unrest</div>
+      <div class="km-unrest-section {{km-unrest-class kingdom.unrest}}">
+        <div class="km-unrest-label">Unrest</div>
+        <div class="km-unrest-value">{{kingdom.unrest}}</div>
+        {{#if isGM}}
+        <button class="unrest-adjust" data-delta="-1">−</button>
+        <button class="unrest-adjust" data-delta="1">+</button>
+        {{/if}}
+      </div>
+
+      {{!-- Ruin --}}
+      <div class="km-section-header"><i class="fas fa-skull"></i> Ruin</div>
+      <div class="km-ruin-grid">
+        {{#each kingdom.ruin}}
+        <div class="km-ruin-block {{km-ruin-class this.value this.threshold}}">
+          <div class="ruin-label">{{@key}}</div>
+          <div class="ruin-value">{{this.value}} / {{this.threshold}}</div>
+        </div>
+        {{/each}}
+      </div>
+    </section>
+
+    {{!-- SKILLS TAB --}}
+    <section class="tab" data-tab="skills">
+      <table class="km-skills-table">
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Ability</th>
+            <th>Prof</th>
+            <th>Bonus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each skills}}
+          <tr>
+            <td>{{this.label}}</td>
+            <td style="color: var(--km-text-muted); font-size: 0.8em;">
+              {{lookup ../abilities this.ability}}
+            </td>
+            <td>
+              {{#if ../../isGM}}
+              <span class="km-proficiency-badge skill-rank-toggle"
+                    data-skill="{{this.id}}"
+                    data-rank="{{this.rank}}">{{this.profLabel}}</span>
+              {{else}}
+              <span class="km-proficiency-badge" data-rank="{{this.rank}}">{{this.profLabel}}</span>
+              {{/if}}
+            </td>
+            <td>{{#if (gt this.bonus 0)}}+{{/if}}{{this.bonus}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+    {{!-- SETTLEMENTS TAB --}}
+    <section class="tab" data-tab="settlements">
+      <div class="km-section-header">
+        <i class="fas fa-city"></i> Settlements
+        {{#if isGM}}
+        <button class="km-btn km-btn-secondary" style="margin-left:auto" id="add-settlement">
+          <i class="fas fa-plus"></i> Add Settlement
+        </button>
+        {{/if}}
+      </div>
+      {{#if kingdom.settlements.length}}
+      {{#each kingdom.settlements}}
+      <div class="km-army-card" style="margin: 8px 12px;">
+        <div>
+          <div class="km-army-name">{{this.name}}</div>
+          <div class="km-army-stats">
+            <span>Type: <strong>{{km-settlement-type-label this.type}}</strong></span>
+            <span>Lots: <strong>{{this.blocks.length}}</strong></span>
+          </div>
+        </div>
+      </div>
+      {{/each}}
+      {{else}}
+      <div style="padding: 20px; text-align: center; color: var(--km-text-muted);">
+        No settlements yet. Found a settlement to grow your kingdom.
+      </div>
+      {{/if}}
+    </section>
+
+    {{!-- COMMODITIES TAB --}}
+    <section class="tab" data-tab="commodities">
+      <div class="km-section-header"><i class="fas fa-boxes"></i> Commodity Stocks</div>
+      <div class="km-commodities">
+        {{#each commodities}}
+        <div class="km-commodity-block">
+          <div class="commodity-icon"><i class="fas fa-cube"></i></div>
+          <div class="commodity-label">{{this}}</div>
+          <div class="commodity-value">{{lookup ../kingdom.commodities this}}</div>
+          {{#if ../isGM}}
+          <div class="km-commodity-controls">
+            <button class="commodity-adjust" data-commodity="{{this}}" data-delta="-1">−</button>
+            <button class="commodity-adjust" data-commodity="{{this}}" data-delta="1">+</button>
+          </div>
+          {{/if}}
+        </div>
+        {{/each}}
+      </div>
+    </section>
+
+    {{!-- LEADERSHIP TAB --}}
+    <section class="tab" data-tab="leadership">
+      <div class="km-section-header"><i class="fas fa-users"></i> Leadership Roles</div>
+      <table class="km-skills-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Assigned Actor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each leadershipRoles}}
+          <tr>
+            <td style="text-transform: capitalize;">{{this}}</td>
+            <td style="color: var(--km-text-muted);">
+              {{#with (lookup ../kingdom.leadership this)}}
+                {{this}}
+              {{else}}
+                <em>Vacant</em>
+              {{/with}}
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>

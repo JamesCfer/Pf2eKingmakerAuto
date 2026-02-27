@@ -1,0 +1,49 @@
+{
+  "id": "kingmaker2e-auto",
+  "title": "Kingmaker 2e Automation",
+  "description": "Automates Pathfinder 2e Kingmaker kingdom building, army management, hexploration, and event resolution within FoundryVTT.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "11",
+    "verified": "12",
+    "maximum": "12"
+  },
+  "authors": [
+    {
+      "name": "JamesCfer",
+      "url": "https://github.com/JamesCfer"
+    }
+  ],
+  "url": "https://github.com/JamesCfer/Pf2eKingmakerAuto",
+  "manifest": "https://raw.githubusercontent.com/JamesCfer/Pf2eKingmakerAuto/main/module.json",
+  "download": "https://github.com/JamesCfer/Pf2eKingmakerAuto/releases/latest/download/kingmaker2e-auto.zip",
+  "license": "MIT",
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.0.0",
+          "verified": "6.0.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "src/module.js"
+  ],
+  "styles": [
+    "styles/kingmaker2e-auto.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "flags": {
+    "hotReload": true
+  }
+}

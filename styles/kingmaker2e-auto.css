@@ -1,0 +1,577 @@
+/* =========================================================
+   Kingmaker 2e Automation — Main Stylesheet
+   ========================================================= */
+
+/* ── Root Variables ───────────────────────────────────────── */
+:root {
+  --km-gold: #c9a84c;
+  --km-dark: #1a1a2e;
+  --km-surface: #16213e;
+  --km-border: #0f3460;
+  --km-accent: #e94560;
+  --km-text: #e0e0e0;
+  --km-text-muted: #9a9a9a;
+  --km-success: #4caf50;
+  --km-warning: #ff9800;
+  --km-danger: #f44336;
+  --km-ruin-warning: #ff9800;
+  --km-ruin-critical: #f44336;
+}
+
+/* ── Shared App Styles ─────────────────────────────────────── */
+.kingmaker-app {
+  font-family: "Signika", serif;
+  background: var(--km-surface);
+  color: var(--km-text);
+  border: 1px solid var(--km-border);
+}
+
+.kingmaker-app .window-header {
+  background: var(--km-dark);
+  border-bottom: 2px solid var(--km-gold);
+}
+
+.kingmaker-app .window-title {
+  color: var(--km-gold);
+  font-size: 1.1em;
+  letter-spacing: 0.05em;
+}
+
+/* ── Tab Navigation ─────────────────────────────────────────── */
+.kingmaker-app .sheet-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--km-dark);
+  border-bottom: 1px solid var(--km-border);
+}
+
+.kingmaker-app .sheet-tabs .item {
+  padding: 4px 12px;
+  border: 1px solid var(--km-border);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--km-text-muted);
+  font-size: 0.85em;
+  transition: background 0.2s, color 0.2s;
+}
+
+.kingmaker-app .sheet-tabs .item.active,
+.kingmaker-app .sheet-tabs .item:hover {
+  background: var(--km-border);
+  color: var(--km-gold);
+}
+
+/* ── Kingdom Header ─────────────────────────────────────────── */
+.km-kingdom-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--km-dark) 0%, var(--km-surface) 100%);
+  border-bottom: 1px solid var(--km-border);
+}
+
+.km-kingdom-name {
+  font-size: 1.4em;
+  color: var(--km-gold);
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--km-border);
+  width: 100%;
+}
+
+.km-kingdom-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85em;
+  color: var(--km-text-muted);
+}
+
+.km-kingdom-stats span strong {
+  color: var(--km-gold);
+}
+
+/* ── Ability Scores ──────────────────────────────────────────── */
+.km-abilities {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.km-ability-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--km-dark);
+  border: 1px solid var(--km-border);
+  border-radius: 6px;
+  padding: 8px;
+  gap: 4px;
+}
+
+.km-ability-label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--km-text-muted);
+}
+
+.km-ability-score {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: var(--km-gold);
+  line-height: 1;
+}
+
+.km-ability-mod {
+  font-size: 0.9em;
+  color: var(--km-text);
+}
+
+.km-ability-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.km-ability-controls button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 0.8em;
+  background: var(--km-border);
+  border: 1px solid var(--km-gold);
+  border-radius: 3px;
+  color: var(--km-gold);
+  cursor: pointer;
+}
+
+/* ── Unrest & Ruin ───────────────────────────────────────────── */
+.km-unrest-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--km-dark);
+  border-top: 1px solid var(--km-border);
+  border-bottom: 1px solid var(--km-border);
+}
+
+.km-unrest-label {
+  font-size: 0.85em;
+  color: var(--km-text-muted);
+  min-width: 60px;
+}
+
+.km-unrest-value {
+  font-size: 1.3em;
+  font-weight: bold;
+  min-width: 32px;
+  text-align: center;
+}
+
+.unrest-moderate .km-unrest-value { color: var(--km-warning); }
+.unrest-high .km-unrest-value     { color: #ff5722; }
+.unrest-critical .km-unrest-value { color: var(--km-danger); }
+
+.km-ruin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.km-ruin-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--km-border);
+  border-radius: 5px;
+  padding: 6px;
+  background: var(--km-dark);
+  font-size: 0.8em;
+}
+
+.km-ruin-block .ruin-label {
+  color: var(--km-text-muted);
+  text-transform: capitalize;
+}
+
+.km-ruin-block .ruin-value {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--km-text);
+}
+
+.km-ruin-block.ruin-warning  { border-color: var(--km-ruin-warning); }
+.km-ruin-block.ruin-critical { border-color: var(--km-ruin-critical); }
+.km-ruin-block.ruin-critical .ruin-value { color: var(--km-ruin-critical); }
+
+/* ── Skills Table ─────────────────────────────────────────────── */
+.km-skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+
+.km-skills-table th {
+  background: var(--km-dark);
+  color: var(--km-gold);
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--km-border);
+}
+
+.km-skills-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.km-skills-table tr:hover td {
+  background: rgba(255,255,255,0.03);
+}
+
+.km-proficiency-badge {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 0.75em;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--km-border);
+  color: var(--km-text-muted);
+  border: 1px solid var(--km-border);
+  transition: background 0.2s;
+}
+
+.km-proficiency-badge[data-rank="2"] { background: #1976d2; color: #fff; }
+.km-proficiency-badge[data-rank="4"] { background: #7b1fa2; color: #fff; }
+.km-proficiency-badge[data-rank="6"] { background: #c62828; color: #fff; }
+.km-proficiency-badge[data-rank="8"] { background: var(--km-gold); color: #000; }
+
+/* ── Commodities ─────────────────────────────────────────────── */
+.km-commodities {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 12px;
+}
+
+.km-commodity-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--km-border);
+  border-radius: 5px;
+  padding: 8px;
+  background: var(--km-dark);
+  gap: 4px;
+}
+
+.km-commodity-block .commodity-icon {
+  font-size: 1.3em;
+  color: var(--km-gold);
+}
+
+.km-commodity-block .commodity-label {
+  font-size: 0.7em;
+  color: var(--km-text-muted);
+  text-transform: capitalize;
+}
+
+.km-commodity-block .commodity-value {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--km-text);
+}
+
+.km-commodity-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.km-commodity-controls button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 0.75em;
+  background: var(--km-border);
+  border: 1px solid var(--km-border);
+  border-radius: 3px;
+  color: var(--km-text);
+  cursor: pointer;
+}
+
+/* ── Kingdom Turn App ────────────────────────────────────────── */
+.km-turn-app {
+  padding: 12px;
+}
+
+.km-phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.km-phase-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--km-border);
+  border-radius: 5px;
+  background: var(--km-dark);
+  font-size: 0.9em;
+}
+
+.km-phase-item.active {
+  border-color: var(--km-gold);
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.km-phase-item.completed {
+  opacity: 0.5;
+}
+
+.km-phase-item .phase-icon {
+  color: var(--km-gold);
+  width: 20px;
+  text-align: center;
+}
+
+.km-phase-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ── Army Manager ─────────────────────────────────────────────── */
+.km-army-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.km-army-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  border: 1px solid var(--km-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--km-dark);
+  gap: 8px;
+}
+
+.km-army-card.alignment-party  { border-left: 3px solid var(--km-success); }
+.km-army-card.alignment-enemy  { border-left: 3px solid var(--km-danger); }
+.km-army-card.alignment-allied { border-left: 3px solid #42a5f5; }
+
+.km-army-name {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--km-gold);
+}
+
+.km-army-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78em;
+  color: var(--km-text-muted);
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.km-army-stats span strong {
+  color: var(--km-text);
+}
+
+.km-army-hp-bar {
+  height: 6px;
+  background: var(--km-border);
+  border-radius: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.km-army-hp-fill {
+  height: 100%;
+  background: var(--km-success);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.km-army-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.km-army-actions button {
+  font-size: 0.75em;
+  padding: 3px 8px;
+  background: var(--km-border);
+  border: 1px solid var(--km-gold);
+  border-radius: 3px;
+  color: var(--km-gold);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.km-army-actions button:hover {
+  background: var(--km-gold);
+  color: var(--km-dark);
+}
+
+.km-army-actions button.danger {
+  border-color: var(--km-danger);
+  color: var(--km-danger);
+}
+
+.km-army-actions button.danger:hover {
+  background: var(--km-danger);
+  color: #fff;
+}
+
+.km-army-conditions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.km-condition-badge {
+  font-size: 0.7em;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(244, 67, 54, 0.2);
+  border: 1px solid var(--km-danger);
+  color: var(--km-danger);
+}
+
+/* ── Event Card ───────────────────────────────────────────────── */
+.km-event-card {
+  border: 1px solid var(--km-gold);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 480px;
+  font-size: 0.9em;
+}
+
+.km-event-header {
+  background: linear-gradient(90deg, var(--km-dark) 0%, var(--km-surface) 100%);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--km-gold);
+}
+
+.km-event-header h3 {
+  color: var(--km-gold);
+  margin: 0;
+  font-size: 1em;
+}
+
+.km-event-body {
+  padding: 10px 12px;
+}
+
+.km-event-skill {
+  font-size: 0.8em;
+  color: var(--km-text-muted);
+  margin-bottom: 6px;
+}
+
+.km-event-skill strong {
+  color: var(--km-text);
+  text-transform: capitalize;
+}
+
+.km-event-outcomes {
+  margin-top: 8px;
+  border-top: 1px solid var(--km-border);
+  padding-top: 8px;
+}
+
+.km-event-outcome {
+  margin-bottom: 6px;
+  font-size: 0.82em;
+}
+
+.km-event-outcome .outcome-label {
+  font-weight: bold;
+}
+
+.km-event-outcome.critical-success .outcome-label { color: var(--km-success); }
+.km-event-outcome.success         .outcome-label { color: #81c784; }
+.km-event-outcome.failure         .outcome-label { color: var(--km-warning); }
+.km-event-outcome.critical-failure .outcome-label { color: var(--km-danger); }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.km-btn {
+  padding: 5px 14px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  border: 1px solid;
+}
+
+.km-btn-primary {
+  background: var(--km-gold);
+  color: var(--km-dark);
+  border-color: var(--km-gold);
+  font-weight: bold;
+}
+
+.km-btn-primary:hover {
+  background: #e0b85a;
+}
+
+.km-btn-secondary {
+  background: transparent;
+  color: var(--km-gold);
+  border-color: var(--km-gold);
+}
+
+.km-btn-secondary:hover {
+  background: rgba(201, 168, 76, 0.15);
+}
+
+.km-btn-danger {
+  background: transparent;
+  color: var(--km-danger);
+  border-color: var(--km-danger);
+}
+
+.km-btn-danger:hover {
+  background: var(--km-danger);
+  color: #fff;
+}
+
+/* ── Section Headers ─────────────────────────────────────────── */
+.km-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--km-border);
+  color: var(--km-gold);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(0,0,0,0.2);
+}
+
+.km-section-header i {
+  width: 16px;
+  text-align: center;
+}

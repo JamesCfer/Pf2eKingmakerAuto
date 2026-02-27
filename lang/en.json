@@ -1,0 +1,48 @@
+{
+  "KM2E.ModuleTitle": "Kingmaker 2e Automation",
+
+  "KM2E.KingdomSheet.Title": "Kingdom Sheet",
+  "KM2E.KingdomTurn.Title": "Kingdom Turn",
+  "KM2E.ArmyManager.Title": "Army Manager",
+
+  "KM2E.Ability.Culture": "Culture",
+  "KM2E.Ability.Economy": "Economy",
+  "KM2E.Ability.Loyalty": "Loyalty",
+  "KM2E.Ability.Stability": "Stability",
+
+  "KM2E.Skill.Agriculture": "Agriculture",
+  "KM2E.Skill.Arts": "Arts",
+  "KM2E.Skill.Boating": "Boating",
+  "KM2E.Skill.Defense": "Defense",
+  "KM2E.Skill.Engineering": "Engineering",
+  "KM2E.Skill.Exploration": "Exploration",
+  "KM2E.Skill.Folklore": "Folklore",
+  "KM2E.Skill.Industry": "Industry",
+  "KM2E.Skill.Intrigue": "Intrigue",
+  "KM2E.Skill.Magic": "Magic",
+  "KM2E.Skill.Politics": "Politics",
+  "KM2E.Skill.Scholarship": "Scholarship",
+  "KM2E.Skill.Statecraft": "Statecraft",
+  "KM2E.Skill.Trade": "Trade",
+  "KM2E.Skill.Warfare": "Warfare",
+  "KM2E.Skill.Wilderness": "Wilderness",
+
+  "KM2E.Phase.Upkeep": "Upkeep Phase",
+  "KM2E.Phase.Commerce": "Commerce Phase",
+  "KM2E.Phase.Leadership": "Leadership Activities Phase",
+  "KM2E.Phase.Region": "Region Activities Phase",
+  "KM2E.Phase.Civic": "Civic Activities Phase",
+  "KM2E.Phase.Event": "Event Phase",
+
+  "KM2E.Ruin.Corruption": "Corruption",
+  "KM2E.Ruin.Crime": "Crime",
+  "KM2E.Ruin.Decay": "Decay",
+  "KM2E.Ruin.Strife": "Strife",
+
+  "KM2E.Settings.AutoRollEvents.Name": "Auto-Roll Kingdom Events",
+  "KM2E.Settings.AutoRollEvents.Hint": "Automatically roll for kingdom events at the start of the Event Phase.",
+  "KM2E.Settings.ShowTurnReminders.Name": "Show Turn Phase Reminders",
+  "KM2E.Settings.ShowTurnReminders.Hint": "Display chat reminders when advancing through kingdom turn phases.",
+  "KM2E.Settings.AutoCalculateCommodities.Name": "Auto-Calculate Commodity Production",
+  "KM2E.Settings.AutoCalculateCommodities.Hint": "Automatically calculate commodity production during the Upkeep Phase."
+}

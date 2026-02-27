@@ -1,0 +1,22 @@
+{
+  "name": "kingmaker2e-auto",
+  "version": "1.0.0",
+  "description": "FoundryVTT module — Pathfinder 2e Kingmaker automation",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "package": "node scripts/package.js",
+    "lint": "eslint src/**/*.js"
+  },
+  "keywords": [
+    "foundry-vtt",
+    "pathfinder",
+    "pf2e",
+    "kingmaker"
+  ],
+  "author": "JamesCfer",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}
